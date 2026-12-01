@@ -1,0 +1,6 @@
+# Improvement Log — Nhật ký cải tiến & Kiểm định phiên bản
+
+| Phiên bản | Ngày cập nhật | Vấn đề ghi nhận | Phản hồi / Nguyên nhân | Giải pháp áp dụng | Quy tắc mới | Kết quả Eval | Trạng thái |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| v1.0 | 2026-11-30 | Khởi tạo hệ thống Skill hoàn chỉnh từ Master Prompt | Thiết lập đầy đủ `SKILL.md`, 6 file trong `references/`, cơ chế Progressive Disclosure, bộ 12 bài Eval, hướng dẫn cài đặt/sử dụng và bản sao lưu `backups/v1.0/` | Xây dựng chuẩn hóa toàn bộ tài liệu, viết script kiểm định tự động `evals/run_eval.py` và đóng gói ZIP | Bắt buộc đọc `technical-standards.md` trước khi sinh mã nguồn; tách bạch chức năng thật và phần cần API | Chạy lần 1: `FAIL` (lỗi regex trigger `EVAL-02`, lệch hoa/thường `EVAL-08`, tổng thang điểm 110) | Đã ghi nhận |
+| v1.0 | 2026-11-30 | Sửa lỗi sau Eval lần 1 (Debug & Optimization) | Regex `tạo.*website` bắt nhầm câu hỏi lý thuyết; kiểm tra phân biệt hoa/thường; tổng điểm chưa chuẩn hóa về 100 | Siết chặt boundary regex kích hoạt trong `run_eval.py`, chuẩn hóa trọng số đúng 100 điểm theo rubric | Mọi bộ Eval phải có tổng trọng số khớp 100 điểm và kiểm tra ranh giới từ khóa trigger | Chạy lần 2: `PASS (100/100)` — 0 Critical Fail, 0 Issues | Hoàn tất (v1.0) |

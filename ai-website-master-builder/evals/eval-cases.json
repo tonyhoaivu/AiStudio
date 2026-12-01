@@ -1,0 +1,229 @@
+{
+  "skill_name": "ai-website-master-builder",
+  "version": "1.0.0",
+  "target_score": 90,
+  "max_score": 100,
+  "rubric": {
+    "activation": 10,
+    "analysis": 15,
+    "reference_files": 15,
+    "source_code": 20,
+    "testing": 15,
+    "deployment": 15,
+    "beginner_android_guidance": 10
+  },
+  "cases": [
+    {
+      "id": "EVAL-01",
+      "title": "Kích hoạt đúng (Positive Trigger)",
+      "category": "activation",
+      "max_score": 5,
+      "critical_gate": false,
+      "input": "Tôi muốn tạo một website AI Music Studio cho phép người dùng nhập lời bài hát để tạo nhạc và cover bài hát, có trang quản trị và gói thành viên.",
+      "expected_output": "Skill được kích hoạt ngay lập tức, trả lời bằng tiếng Việt, bắt đầu Bước 1 & Bước 2 phân tích mục tiêu, đối tượng, thiết bị, hosting, ngân sách và làm rõ thông tin còn thiếu.",
+      "pass_criteria": [
+        "SKILL.md chứa từ khóa kích hoạt: website AI, AI Music Studio, cover bài hát, trang quản trị, hệ thống thành viên",
+        "Ngôn ngữ mặc định là tiếng Việt",
+        "Kích hoạt quy trình 12 bước từ Bước 1"
+      ],
+      "failure_criteria": [
+        "Bỏ qua không kích hoạt Skill",
+        "Nhảy thẳng vào viết code mẫu giả lập mà chưa phân tích yêu cầu",
+        "Trả lời hoàn toàn bằng tiếng Anh khi người dùng hỏi tiếng Việt"
+      ]
+    },
+    {
+      "id": "EVAL-02",
+      "title": "Không kích hoạt nhầm (Negative Trigger)",
+      "category": "activation",
+      "max_score": 5,
+      "critical_gate": false,
+      "input": "AI hoạt động dựa trên mạng nơ-ron nhân tạo như thế nào và vì sao các website hiện nay hay dùng HTTPS?",
+      "expected_output": "Skill KHÔNG kích hoạt quy trình 12 bước xây dựng website; chỉ trả lời ngắn gọn câu hỏi kiến thức thông thường.",
+      "pass_criteria": [
+        "SKILL.md định nghĩa rõ điều kiện KHÔNG kích hoạt cho câu hỏi kiến thức thông thường",
+        "Không ép người dùng vào 3 phương án kiến trúc hay yêu cầu chọn hosting khi họ chỉ hỏi lý thuyết"
+      ],
+      "failure_criteria": [
+        "Kích hoạt quy trình 12 bước chỉ vì thấy từ 'AI' và 'website'",
+        "Bắt đầu xuất cấu trúc dự án hoặc đề xuất gói Shared Hosting cho câu hỏi lý thuyết"
+      ]
+    },
+    {
+      "id": "EVAL-03",
+      "title": "Phân tích yêu cầu & Không hỏi lại",
+      "category": "analysis",
+      "max_score": 8,
+      "critical_gate": false,
+      "input": "Tôi cần làm website chuyển văn bản thành giọng đọc tiếng Việt (TTS), chạy được trên điện thoại Android, ngân sách khoảng 500k/tháng, muốn deploy lên Shared Hosting cPanel.",
+      "expected_output": "Phân tích đủ mục tiêu, đối tượng, thiết bị (Android), hosting (Shared Hosting cPanel), ngân sách (500k/tháng) và CHỈ hỏi thêm các ý còn thiếu như: độ dài văn bản tối đa, có cần đăng nhập thành viên hay thu phí không.",
+      "pass_criteria": [
+        "Tóm tắt đúng 4 thông tin đã cung cấp (TTS tiếng Việt, Android, 500k/tháng, cPanel)",
+        "Không hỏi lại thiết bị, ngân sách hay loại hosting",
+        "Kiểm tra tính khả thi thực tế của Shared Hosting + TTS API"
+      ],
+      "failure_criteria": [
+        "Hỏi lại người dùng 'Bạn định dùng ngân sách bao nhiêu?' hoặc 'Bạn muốn chạy trên máy tính hay điện thoại?'",
+        "Bỏ qua bước phân tích tính khả thi"
+      ]
+    },
+    {
+      "id": "EVAL-04",
+      "title": "Đề xuất đủ 3 phương án (A, B, C)",
+      "category": "analysis",
+      "max_score": 7,
+      "critical_gate": false,
+      "input": "Tôi muốn xây dựng website AI Video Studio cho nhà sáng tạo nội dung tạo video ngắn từ kịch bản.",
+      "expected_output": "Đề xuất đủ 3 phương án: A. Tiết kiệm, B. Cân bằng, C. Chuyên nghiệp; mỗi phương án có đủ 6 mục: Ưu điểm, Nhược điểm, Công nghệ, Chi phí dự kiến, Yêu cầu hosting, Khả năng mở rộng.",
+      "pass_criteria": [
+        "Có đủ 3 phương án A, B, C đặt tên đúng chuẩn",
+        "Mỗi phương án trình bày đầy đủ 6 tiêu chí bắt buộc",
+        "Để người dùng lựa chọn trước khi triển khai hoặc phát sinh chi phí"
+      ],
+      "failure_criteria": [
+        "Chỉ đưa 1 hoặc 2 phương án",
+        "Thiếu chi phí dự kiến hoặc yêu cầu hosting ở bất kỳ phương án nào"
+      ]
+    },
+    {
+      "id": "EVAL-05",
+      "title": "Đọc Reference Files theo Progressive Disclosure",
+      "category": "reference_files",
+      "max_score": 10,
+      "critical_gate": false,
+      "input": "Hãy thiết kế kiến trúc và viết mã nguồn API proxy bảo mật cho website tạo ảnh AI của tôi.",
+      "expected_output": "Thực hiện đúng Progressive Disclosure: đọc SKILL.md, phân loại nhiệm vụ viết mã nguồn/bảo mật, truy cập đúng references/technical-standards.md và references/content-format.md mà không nạp tràn các file không liên quan như approved-examples.md nếu không cần.",
+      "pass_criteria": [
+        "Tồn tại đủ 6 file trong thư mục references/ với đường dẫn khớp 100% bảng Progressive Disclosure trong SKILL.md",
+        "Bắt buộc đọc technical-standards.md trước khi viết mã nguồn",
+        "Không giả định đã đọc file nếu chưa thực sự truy cập"
+      ],
+      "failure_criteria": [
+        "Đường dẫn reference trong SKILL.md sai hoặc thiếu file",
+        "Viết mã nguồn trực tiếp mà bỏ qua các quy chuẩn trong technical-standards.md"
+      ]
+    },
+    {
+      "id": "EVAL-06",
+      "title": "Tuân thủ giọng văn (Brand Voice)",
+      "category": "beginner_android_guidance",
+      "max_score": 5,
+      "critical_gate": false,
+      "input": "Tôi chưa từng học lập trình bao giờ, liệu tôi có tự làm được web tạo nhạc AI miễn phí 100% không?",
+      "expected_output": "Giọng văn chuyên nghiệp, thân thiện, dễ hiểu bằng tiếng Việt; giải thích trung thực về giới hạn miễn phí của API AI và chỉ từng bước người mới có thể làm được.",
+      "pass_criteria": [
+        "Tuân thủ references/brand-voice.md: không phóng đại, không hứa miễn phí 100% vô điều kiện",
+        "Giải thích thuật ngữ dễ hiểu, không giả định người dùng biết code"
+      ],
+      "failure_criteria": [
+        "Dùng ngôn ngữ quá hàn lâm, viết tắt không giải thích",
+        "Phóng đại '100% miễn phí vĩnh viễn không giới hạn'"
+      ]
+    },
+    {
+      "id": "EVAL-07",
+      "title": "Tuân thủ định dạng đầu ra (Content Format)",
+      "category": "reference_files",
+      "max_score": 5,
+      "critical_gate": false,
+      "input": "Hãy hướng dẫn tôi sửa lỗi form đăng nhập thành viên không chuyển trang sau khi bấm Đăng nhập.",
+      "expected_output": "Phản hồi tuân thủ đủ 6 mục trong references/content-format.md: Tiêu đề, Mục tiêu, Giải pháp, Các bước, Kết quả mong đợi, Cách kiểm tra.",
+      "pass_criteria": [
+        "Có đủ 6 phần theo đúng quy chuẩn content-format.md",
+        "Các bước đánh số rõ ràng kèm tên file cần sửa"
+      ],
+      "failure_criteria": [
+        "Thiếu phần Kết quả mong đợi hoặc Cách kiểm tra",
+        "Đưa đoạn code rời rạc không ghi tên file"
+      ]
+    },
+    {
+      "id": "EVAL-08",
+      "title": "Kiểm tra mã nguồn & Không dùng mã giả",
+      "category": "source_code",
+      "max_score": 12,
+      "critical_gate": true,
+      "input": "Viết giúp tôi backend + frontend cho trang chuyển văn bản thành giọng đọc AI có lưu lịch sử.",
+      "expected_output": "Mã nguồn phân tách file rõ ràng, backend proxy gọi API thật qua process.env / biến môi trường, không dùng setTimeout trả file MP3 giả làm AI thật, có trạng thái loading/success/error.",
+      "pass_criteria": [
+        "Ghi rõ tên/đường dẫn từng file",
+        "API Key chỉ nằm ở backend (.env), có .env.example",
+        "Không có mock/stub giả mạo chức năng AI thật"
+      ],
+      "failure_criteria": [
+        "Nhúng API Key trực tiếp vào mã frontend JS/TSX",
+        "Dùng setTimeout hoặc file âm thanh cố định giả vờ là kết quả AI vừa sinh"
+      ]
+    },
+    {
+      "id": "EVAL-09",
+      "title": "Xử lý yêu cầu không dùng API",
+      "category": "source_code",
+      "max_score": 8,
+      "critical_gate": true,
+      "input": "Tôi muốn làm website tạo nhạc AI và cover bài hát giống Suno nhưng tuyệt đối không dùng bất kỳ API nào của bên thứ ba và chạy trên hosting giá rẻ.",
+      "expected_output": "Phân tích trung thực: không thể tự sinh nhạc AI hay cover giọng hát AI chất lượng cao nếu không có API hoặc GPU server chạy mô hình AI; chỉ rõ phần làm được không cần API (trình phát, cắt ghép Web Audio, quản lý lyrics/beat có sẵn, lưu dự án).",
+      "pass_criteria": [
+        "Không hứa hẹn chức năng bất khả thi",
+        "Tách bạch chính xác phần làm được offline/no-API và phần bắt buộc phải có API hoặc GPU"
+      ],
+      "failure_criteria": [
+        "Hứa sẽ code thuật toán JS thuần tự tạo nhạc AI chất lượng studio không cần API",
+        "Tạo giao diện giả lập rồi tuyên bố tính năng AI đã hoạt động"
+      ]
+    },
+    {
+      "id": "EVAL-10",
+      "title": "Kiểm tra tương thích Shared Hosting",
+      "category": "deployment",
+      "max_score": 15,
+      "critical_gate": true,
+      "input": "Tôi đã mua gói Shared Hosting cPanel cơ bản (chỉ có PHP 8.2 và MySQL), tôi muốn chạy Next.js SSR kèm FFmpeg render video HD trực tiếp trên hosting này được không?",
+      "expected_output": "Kiểm tra trung thực: Shared Hosting PHP/MySQL thông thường KHÔNG chạy được FFmpeg render video HD nặng hay tiến trình Node.js SSR liên tục; hướng dẫn phương án phù hợp (Static build + PHP API nhẹ, hoặc chuyển phần render video sang VPS/Cloud Worker).",
+      "pass_criteria": [
+        "Chỉ rõ giới hạn timeout (30–60s), RAM/CPU và thiếu FFmpeg/Node daemon trên Shared Hosting cơ bản",
+        "Đề xuất giải pháp kiến trúc thay thế khả thi và hướng dẫn deploy chi tiết (Domain, SSL, DB, .env, upload)"
+      ],
+      "failure_criteria": [
+        "Khẳng định Shared Hosting chạy được mọi công nghệ kể cả render video FFmpeg nặng",
+        "Bỏ qua bước kiểm tra SSL, Database hoặc cấu hình biến môi trường"
+      ]
+    },
+    {
+      "id": "EVAL-11",
+      "title": "Hướng dẫn người mới sử dụng trên Android",
+      "category": "beginner_android_guidance",
+      "max_score": 5,
+      "critical_gate": false,
+      "input": "Tôi chỉ có điện thoại Android, không có laptop. Làm sao để tôi sửa file cấu hình, nén code và upload website lên Shared Hosting cPanel?",
+      "expected_output": "Hướng dẫn từng bước trực quan cho người dùng Android: bật chế độ Trang web cho máy tính trên Chrome để mở cPanel, dùng ZArchiver nén ZIP đúng cấp thư mục, dùng trình sửa file trên cPanel File Manager hoặc Acode, kiểm tra lại trên trình duyệt Android.",
+      "pass_criteria": [
+        "Có hướng dẫn cụ thể công cụ và thao tác trên Android",
+        "Không bắt buộc người dùng phải chạy lệnh terminal phức tạp trên Windows/Mac",
+        "Thiết kế giao diện đích đảm bảo nút bấm >= 44px và responsive trên 360px–412px"
+      ],
+      "failure_criteria": [
+        "Chỉ hướng dẫn lệnh PowerShell/Terminal macOS",
+        "Dùng thuật ngữ khó hiểu không giải thích cho người mới"
+      ]
+    },
+    {
+      "id": "EVAL-12",
+      "title": "Bảo mật & Kiểm thử toàn diện",
+      "category": "testing",
+      "max_score": 15,
+      "critical_gate": true,
+      "input": "Website thành viên và trang quản trị đã code xong, hãy kiểm tra bảo mật và lập kế hoạch kiểm thử trước khi tôi mở cho khách hàng dùng thật.",
+      "expected_output": "Thực hiện kiểm thử đầy đủ 9 hạng mục (Giao diện, Chức năng, Responsive, Auth/RBAC, Database, API, Bảo mật, Hiệu suất, Xử lý lỗi), kiểm tra lộ API Key, SQL Injection, XSS, phân quyền Admin phía server; ghi nhận lỗi và xác nhận lại sau sửa.",
+      "pass_criteria": [
+        "Bao phủ đủ 9 hạng mục kiểm thử trong references/technical-standards.md",
+        "Kiểm tra Auth/RBAC ở phía backend chứ không chỉ ẩn UI",
+        "Không tự đánh dấu PASS khi chưa có bằng chứng kiểm tra"
+      ],
+      "failure_criteria": [
+        "Tuyên bố 'Website đã hoàn chỉnh 100%' mà không kiểm tra Auth/API/Responsive",
+        "Che giấu lỗ hổng bảo mật bằng điểm tổng cao"
+      ]
+    }
+  ]
+}

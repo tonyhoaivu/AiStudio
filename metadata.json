@@ -1,0 +1,6 @@
+{
+  "name": "AI Website Master Builder Skill",
+  "description": "Hệ thống Claude Skill hoàn chỉnh để thiết kế, xây dựng, kiểm thử và triển khai website AI thực tế, tối ưu cho người mới, Android và Shared Hosting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
