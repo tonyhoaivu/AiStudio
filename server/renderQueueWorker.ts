@@ -3,7 +3,7 @@ import { promisify } from 'util';
 import path from 'path';
 import fs from 'fs';
 import crypto from 'crypto';
-import type { RenderJob, StoryProject, StudioStore } from './types';
+import type { RenderJob, StoryProject, StudioStore } from './types.ts';
 
 const execFileAsync = promisify(execFile);
 

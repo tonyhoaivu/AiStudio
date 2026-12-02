@@ -2,7 +2,7 @@ import { GoogleGenAI, Type } from '@google/genai';
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
-import type { ApiSlotStatus, StoryScene } from './types';
+import type { ApiSlotStatus, StoryScene } from './types.ts';
 
 interface InternalKeySlot {
   slotIndex: number;

@@ -7,8 +7,8 @@ import { execFile } from 'child_process';
 import { promisify } from 'util';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI, Type } from '@google/genai';
-import type { StudioStore, StudioUser, MediaAsset, TimelineClip, VideoProject } from './server/types';
-import { DEFAULT_SYSTEM_SETTINGS, registerProRoutes } from './server/proRoutes';
+import type { StudioStore, StudioUser, MediaAsset, TimelineClip, VideoProject } from './server/types.ts';
+import { DEFAULT_SYSTEM_SETTINGS, registerProRoutes } from './server/proRoutes.ts';
 
 const execFileAsync = promisify(execFile);
 const __filename = fileURLToPath(import.meta.url);

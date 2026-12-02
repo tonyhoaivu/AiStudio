@@ -15,7 +15,7 @@ import type {
   StudioUser,
   SystemDefaults,
   VoicePersona,
-} from './types';
+} from './types.ts';
 import {
   aiGenerateChannelMetadata,
   aiGenerateImageFile,
@@ -24,13 +24,13 @@ import {
   aiGenerateTtsFile,
   aiTranslateAndSyncDialogue,
   geminiPool,
-} from './aiPoolService';
+} from './aiPoolService.ts';
 import {
   buildSrtFromScenes,
   queueCoordinator,
   renderMultiSceneStoryMp4,
   renderWaveformOrAvatarMp4,
-} from './renderQueueWorker';
+} from './renderQueueWorker.ts';
 
 const execFileAsync = promisify(execFile);
 
